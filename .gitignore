@@ -14,6 +14,7 @@ fyne-cross/
 
 # Test files
 test-backups/
+backups/
 *.test
 
 # IDE files

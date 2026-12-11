@@ -13,6 +13,39 @@ A cross-platform GUI application for backing up and restoring Hollow Knight and 
 
 ## Usage
 
+### Run from source
+
+Requires Go 1.26 or later and the native build tools for Fyne (Xcode Command Line Tools on macOS).
+
+```bash
+go run ./cmd/knightsaver
+```
+
+### Back up primary saves from the terminal
+
+Close the game before backing up for a consistent copy. Only `userN.dat` files are exported;
+`.bak` copies, versioned saves (`userN_1.0.*.dat`) and auxiliary files such as `shared.dat` are excluded.
+Each copy is verified with SHA-256, and existing backups are never overwritten.
+
+```bash
+# Silksong: detects the macOS path and account subdirectories automatically
+go run ./cmd/knightsaver-backup -game silksong -dest ./backups
+
+# Hollow Knight
+go run ./cmd/knightsaver-backup -game hollow-knight -dest ./backups
+
+# Optional explicit source path
+go run ./cmd/knightsaver-backup -game silksong \
+  -source '/Users/calo/Library/Application Support/unity.Team-Cherry.Silksong' \
+  -dest ./backups
+```
+
+Backups are stored in a game subdirectory (`backups/silksong/` or `backups/hollow-knight/`)
+using the same names as GUI exports, so they can be restored through the GUI.
+`backups/` is excluded from Git. Keep an additional copy outside this repo or on another disk.
+
+### GUI
+
 1. **Launch the application**
 2. **Click "Scan Dirs"** to find save files in both game directories
 3. **Select files** using checkboxes or "Select All" options
@@ -68,6 +101,7 @@ MIT License - see LICENSE file for details.
 
 ```
 ├── cmd/knightsaver/main.go     # Application entry point
+├── cmd/knightsaver-backup/main.go # Terminal backup (primary saves only)
 ├── internal/
 │   ├── paths/paths.go          # OS path resolution
 │   ├── scan/scan.go            # Save file discovery

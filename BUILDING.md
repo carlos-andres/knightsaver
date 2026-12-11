@@ -25,7 +25,7 @@ fyne-cross linux --icon assets/icon.png --app-id com.calo.knightsaver
 ## Prerequisites
 
 ### Required for All Builds
-- Go 1.22 or later
+- Go 1.26 or later (see `go.mod` for the exact minimum)
 - Fyne CLI tools: `go install fyne.io/tools/cmd/fyne@latest`
 
 ### Required for Windows/Linux Builds

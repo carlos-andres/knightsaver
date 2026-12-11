@@ -11,7 +11,8 @@ import (
 )
 
 func main() {
-	fmt.Println("=== Testing Silksong Restore with Dynamic User Directories ===\n")
+	fmt.Println("=== Testing Silksong Restore with Dynamic User Directories ===")
+	fmt.Println()
 
 	// Get game paths
 	gamePaths, err := paths.GetGamePaths()

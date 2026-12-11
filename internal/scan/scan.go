@@ -9,12 +9,12 @@ import (
 )
 
 type SaveFile struct {
-	Name         string
-	Path         string
-	Size         int64
-	ModTime      time.Time
-	SizeKB       int64
-	ModTimeStr   string
+	Name       string
+	Path       string
+	Size       int64
+	ModTime    time.Time
+	SizeKB     int64
+	ModTimeStr string
 }
 
 var saveFileRegex = regexp.MustCompile(`(?i)^user[0-9]+\.dat$`)
@@ -30,11 +30,11 @@ func ScanDirectory(dirPath string) ([]*SaveFile, error) {
 	// Walk through the directory recursively to find save files
 	err := filepath.Walk(dirPath, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
-			return nil // Skip files/directories we can't access
+			return err
 		}
 
 		// Skip directories
-		if info.IsDir() {
+		if !info.Mode().IsRegular() {
 			return nil
 		}
 

@@ -319,10 +319,10 @@ func (a *App) performExport(hkFiles, ssFiles []*scan.SaveFile, destFolder string
 		}
 
 		// Update UI on main thread
-		go func() {
+		fyne.Do(func() {
 			a.showExportResults(allResults, successCount, totalFiles, destFolder)
 			a.mainStatusLabel.SetText(fmt.Sprintf("Export complete - %d of %d files exported", successCount, totalFiles))
-		}()
+		})
 	}()
 }
 
@@ -404,7 +404,7 @@ func (a *App) performRestore(filePaths []string) {
 		})
 
 		// Update UI on main thread
-		go func() {
+		fyne.Do(func() {
 			a.showRestoreResults(summary)
 			statusText := fmt.Sprintf("Restore complete - %d successful", summary.SuccessCount)
 			if summary.SkippedCount > 0 {
@@ -414,7 +414,7 @@ func (a *App) performRestore(filePaths []string) {
 				statusText += fmt.Sprintf(", %d failed", summary.FailureCount)
 			}
 			a.mainStatusLabel.SetText(statusText)
-		}()
+		})
 	}()
 }
 

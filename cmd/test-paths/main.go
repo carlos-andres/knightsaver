@@ -11,7 +11,8 @@ import (
 )
 
 func main() {
-	fmt.Println("=== KnightSaver Path & File Testing ===\n")
+	fmt.Println("=== KnightSaver Path & File Testing ===")
+	fmt.Println()
 
 	// Get paths
 	gamePaths, err := paths.GetGamePaths()

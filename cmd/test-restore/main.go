@@ -10,7 +10,8 @@ import (
 )
 
 func main() {
-	fmt.Println("=== Testing Restore Functionality ===\n")
+	fmt.Println("=== Testing Restore Functionality ===")
+	fmt.Println()
 
 	// Get game paths
 	gamePaths, err := paths.GetGamePaths()
